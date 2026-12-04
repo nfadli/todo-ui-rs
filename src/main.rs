@@ -12,7 +12,7 @@ impl eframe::App for Crudapp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         ui.horizontal(|ui| {
             ui.vertical(|ui| {
-                ui.label("Masukan Task");
+                ui.label("Add Task For today");
                 ui.text_edit_multiline(&mut self.input_task);
                 ui.horizontal(|ui| {
                     if ui.button("Add task").clicked() {
@@ -52,5 +52,5 @@ fn main() -> Result<(), eframe::Error> {
         input_task: "".to_owned(),
         list_task: Vec::new(),
     };
-    eframe::run_native("Hello", options, Box::new(|_cc| Ok(Box::new(app))))
+    eframe::run_native("todo-rs-float", options, Box::new(|_cc| Ok(Box::new(app))))
 }
